@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 308" width="480" height="308" role="img" aria-labelledby="flow-title flow-desc" font-family="system-ui, sans-serif">
+  <title id="flow-title">A request through an inference server</title>
+  <desc id="flow-desc">The API server receives the request. The scheduler queues the work. The GPU runs the model.</desc>
+  <defs>
+    <marker id="flow-arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="#7990a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="478" height="306" rx="16" fill="#151d28" stroke="#314055"/>
+  <text x="28" y="36" fill="#f0f5fa" font-size="16" font-weight="600">A request through an inference server</text>
+
+  <g fill="none" stroke="#7990a8" stroke-width="1.5" marker-end="url(#flow-arrow)">
+    <line x1="240" y1="116" x2="240" y2="136"/>
+    <line x1="240" y1="199" x2="240" y2="219"/>
+  </g>
+
+  <rect x="69" y="56" width="342" height="54" rx="9" fill="#20354a" stroke="#549cdf"/>
+  <rect x="69" y="139" width="342" height="54" rx="9" fill="#34294a" stroke="#a489e2"/>
+  <rect x="69" y="222" width="342" height="54" rx="9" fill="#1d3a39" stroke="#62bdb0"/>
+
+  <g fill="#f0f5fa" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="240" y="79">API server</text>
+    <text x="240" y="162">Inference scheduler</text>
+    <text x="240" y="245">GPU execution</text>
+  </g>
+  <g fill="#bbcbdc" font-size="13" text-anchor="middle">
+    <text x="240" y="98">Receive the request</text>
+    <text x="240" y="181">Queue and batch the work</text>
+    <text x="240" y="264">Run model kernels</text>
+  </g>
+</svg>
