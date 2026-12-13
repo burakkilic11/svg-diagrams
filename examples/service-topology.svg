@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" width="480" height="290" role="img" aria-labelledby="service-topology-title service-topology-description" font-family="system-ui, sans-serif">
+  <title id="service-topology-title">Two services with shared ingress and cache</title>
+  <desc id="service-topology-description">Each service group contains two instances. Both groups connect to a shared ingress above and a shared cache below. Lines show logical connections.</desc>
+
+  <rect x="1" y="1" width="478" height="288" rx="16" fill="#151d28" stroke="#314055"/>
+  <g fill="none" stroke-width="2">
+    <path d="M130 73V104M350 73V104" stroke="#549cdf"/>
+    <path d="M130 214V239M350 214V239" stroke="#a489e2"/>
+  </g>
+  <rect x="24" y="31" width="432" height="42" rx="8" fill="#20354a" stroke="#549cdf"/>
+  <rect x="24" y="104" width="212" height="110" rx="9" fill="#1a2635" stroke="#536887"/>
+  <rect x="244" y="104" width="212" height="110" rx="9" fill="#1a2635" stroke="#536887"/>
+  <g fill="#1d3a39" stroke="#62bdb0">
+    <rect x="44" y="156" width="78" height="37" rx="7"/>
+    <rect x="138" y="156" width="78" height="37" rx="7"/>
+    <rect x="264" y="156" width="78" height="37" rx="7"/>
+    <rect x="358" y="156" width="78" height="37" rx="7"/>
+  </g>
+  <rect x="24" y="239" width="432" height="32" rx="8" fill="#34294a" stroke="#a489e2"/>
+  <g fill="#f0f5fa" font-size="17" text-anchor="middle" dominant-baseline="middle">
+    <text x="240" y="52" font-weight="600">Shared ingress</text>
+    <text x="130" y="130" font-weight="600">Service A</text>
+    <text x="350" y="130" font-weight="600">Service B</text>
+    <text x="83" y="174.5">A1</text>
+    <text x="177" y="174.5">A2</text>
+    <text x="303" y="174.5">B1</text>
+    <text x="397" y="174.5">B2</text>
+    <text x="240" y="255" font-weight="600">Shared cache</text>
+  </g>
+</svg>

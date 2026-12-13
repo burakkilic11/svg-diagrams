@@ -28,14 +28,14 @@ Draw the explanation as an SVG with shapes, labels, and connectors. Keep the vis
 
 ## Show changing paths
 
-- Use an interactive mode switch when seeing a path change in place materially helps explain the system and the host supports it. Keep shared nodes fixed. Update the active connectors, optional or bypassed nodes, and one short explanation that states what changes. Use concise, keyboard-accessible controls and a live text summary. The [mode-switch starter](mode-switch.html) implements this pattern with one SVG.
+- Use an interactive mode switch when seeing a path change in place materially helps explain the system and the host supports it. Keep shared nodes fixed. Update the active connectors, optional or bypassed nodes, and one short explanation that states what changes. Use concise, keyboard-accessible controls and a live text summary. The [mode-switch starter](assets/mode-switch.html) implements this pattern with one SVG.
 - Keep the SVG passive. Put any state handling in the enclosing Visualize fragment, with no external calls. Follow Visualize guidance for local state and provide a readable default. For a standalone SVG or a host without interaction, use clearly labeled static views when both paths matter.
 
 ## Build and show it
 
 - Use SVG `rect`, `text`, `line`, `path`, `g`, and `marker` elements for the diagram, including its text. Avoid scripts, event handlers, external resources, and `foreignObject` in the SVG. Add an accessible name and a short description of any relationship the labels alone cannot convey. Give marker and label IDs a unique prefix when multiple drawings share a page.
 - Design for the actual width of the chat surface, including about 320 CSS px. Use percentage positions and stable text sizes for simple layouts. Aim for at least 8 px of horizontal breathing room inside each node and keep supporting text at least 11 px on screen. Shorten or split labels at phrase boundaries, widen boxes, or reflow. Check arrowheads, captions, and loop labels for clearance as well as text clipping.
-- For an inline Codex response, use the available Visualize skill's HTML fragment and conversation rendering contract. Place the SVG in the fragment and use the conversation reference next to its explanation. Adapt the [flow starter](flow.html) for a linear sequence or the [topology starter](topology.html) for nested groups and shared connections. Stack comparison panels on narrow screens when side-by-side text would become cramped.
+- For an inline Codex response, use the available Visualize skill's HTML fragment and conversation rendering contract. Place the SVG in the fragment and use the conversation reference next to its explanation. Adapt the [flow starter](assets/flow.html) for a linear sequence or the [topology starter](assets/topology.html) for nested groups and shared connections. Stack comparison panels on narrow screens when side-by-side text would become cramped.
 - If the user asks for an SVG file or its source, provide self-contained SVG with an SVG namespace, explicit dimensions or a suitable `viewBox`, and styles resolved without Codex theme variables. When inline rendering is unavailable, use any available image preview for the SVG or provide the file link. A data URI or host-specific metadata is unnecessary for the drawing.
 
 ## Verify and deliver
