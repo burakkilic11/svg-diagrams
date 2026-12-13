@@ -1,0 +1,54 @@
+<div id="svg-topology-example">
+  <style>
+    #svg-topology-example {
+      --surface: color-mix(in srgb, var(--foreground) 4%, var(--background));
+      --ingress: var(--blue);
+      --cache: var(--purple);
+      max-width: 620px;
+      margin-inline: auto;
+    }
+    #svg-topology-example svg { display: block; width: 100%; fill: var(--foreground); }
+    #svg-topology-example .panel { fill: var(--surface); stroke: var(--border); }
+    #svg-topology-example .group { fill: color-mix(in srgb, var(--foreground) 3%, var(--surface)); stroke: var(--border); }
+    #svg-topology-example .unit { fill: color-mix(in srgb, var(--green) 15%, var(--surface)); stroke: var(--green); }
+    #svg-topology-example .rail { fill: color-mix(in srgb, var(--role) 15%, var(--surface)); stroke: var(--role); }
+    #svg-topology-example .links { fill: none; stroke: var(--role); stroke-width: 1.3; }
+  </style>
+  <svg width="100%" height="304" role="img" aria-labelledby="svg-topology-title svg-topology-desc">
+    <title id="svg-topology-title">Shared ingress and cache</title>
+    <desc id="svg-topology-desc">Two service groups share the same ingress and cache. Each group contains two service instances. The lines indicate logical connectivity.</desc>
+    <rect class="panel" x=".35%" y="1" width="99.3%" height="302" rx="14"/>
+
+    <g class="links" style="--role:var(--ingress)">
+      <line x1="50%" x2="50%" y1="65" y2="86"/>
+      <line x1="26.5%" x2="26.5%" y1="118" y2="142"/>
+      <line x1="73.5%" x2="73.5%" y1="118" y2="142"/>
+    </g>
+    <g class="links" style="--role:var(--cache)">
+      <line x1="26.5%" x2="26.5%" y1="226" y2="251"/>
+      <line x1="73.5%" x2="73.5%" y1="226" y2="251"/>
+    </g>
+
+    <rect class="group" x="29%" y="26" width="42%" height="39" rx="8"/>
+    <rect class="rail" style="--role:var(--ingress)" x="5%" y="86" width="90%" height="32" rx="7"/>
+    <rect class="group" x="5%" y="142" width="43%" height="84" rx="9"/>
+    <rect class="group" x="52%" y="142" width="43%" height="84" rx="9"/>
+    <rect class="unit" x="8%" y="179" width="17%" height="31" rx="6"/>
+    <rect class="unit" x="28%" y="179" width="17%" height="31" rx="6"/>
+    <rect class="unit" x="55%" y="179" width="17%" height="31" rx="6"/>
+    <rect class="unit" x="75%" y="179" width="17%" height="31" rx="6"/>
+    <rect class="rail" style="--role:var(--cache)" x="5%" y="251" width="90%" height="32" rx="7"/>
+
+    <g text-anchor="middle" dominant-baseline="central">
+      <text x="50%" y="45.5">Clients</text>
+      <text x="50%" y="102">Shared ingress</text>
+      <text x="26.5%" y="161">Service A</text>
+      <text x="73.5%" y="161">Service B</text>
+      <text class="text-small" x="16.5%" y="194.5">A1</text>
+      <text class="text-small" x="36.5%" y="194.5">A2</text>
+      <text class="text-small" x="63.5%" y="194.5">B1</text>
+      <text class="text-small" x="83.5%" y="194.5">B2</text>
+      <text x="50%" y="267">Shared cache</text>
+    </g>
+  </svg>
+</div>

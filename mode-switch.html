@@ -1,0 +1,100 @@
+<div id="svg-mode-example" data-mode="queued">
+  <style>
+    #svg-mode-example {
+      --surface: color-mix(in srgb, var(--foreground) 4%, var(--background));
+      --route: var(--blue);
+      max-width: 620px;
+      margin-inline: auto;
+    }
+    #svg-mode-example fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0 0 calc(var(--font-size-base) * .5); }
+    #svg-mode-example svg { display: block; width: 100%; fill: var(--foreground); }
+    #svg-mode-example .panel { fill: var(--surface); stroke: var(--border); }
+    #svg-mode-example .node { fill: color-mix(in srgb, var(--blue) 12%, var(--surface)); stroke: var(--blue); }
+    #svg-mode-example .queue { fill: color-mix(in srgb, var(--purple) 14%, var(--surface)); stroke: var(--purple); }
+    #svg-mode-example .wire { fill: none; stroke: var(--route); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-mode-example .direct-wire { display: none; }
+    #svg-mode-example[data-mode="direct"] .direct-wire { display: inline; }
+    #svg-mode-example[data-mode="direct"] .queued-wire { display: none; }
+    #svg-mode-example[data-mode="direct"] .queue { fill: var(--surface); stroke: var(--border); }
+    #svg-mode-example[data-mode="direct"] .queue-label { fill: var(--muted-foreground); }
+    #svg-mode-example p { margin-block-start: calc(var(--font-size-base) * .5); }
+  </style>
+  <fieldset>
+    <legend class="sr-only">Request route</legend>
+    <div class="viz-row">
+      <label class="form-check">
+        <input class="form-check-input" type="radio" name="svg-mode-route" value="queued" checked="checked" />
+        <span class="form-check-label">Via queue</span>
+      </label>
+      <label class="form-check">
+        <input class="form-check-input" type="radio" name="svg-mode-route" value="direct" />
+        <span class="form-check-label">Direct</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <svg width="100%" height="240" role="img" aria-labelledby="svg-mode-title svg-mode-desc">
+    <title id="svg-mode-title">How a request reaches a worker</title>
+    <desc id="svg-mode-desc">The sender places work on the queue. The worker consumes it from the queue.</desc>
+    <defs>
+      <marker id="svg-mode-arrow" viewBox="0 0 7 8" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M1 1L6 4 1 7" class="wire"/>
+      </marker>
+    </defs>
+    <rect class="panel" x=".35%" y="1" width="99.3%" height="238" rx="14"/>
+
+    <g class="wire queued-wire" marker-end="url(#svg-mode-arrow)">
+      <line x1="43%" x2="43%" y1="65" y2="95"/>
+      <line x1="43%" x2="43%" y1="144" y2="174"/>
+    </g>
+    <g class="wire direct-wire">
+      <line x1="72%" x2="88%" y1="40" y2="40"/>
+      <line x1="88%" x2="88%" y1="40" y2="199"/>
+      <line x1="88%" x2="72%" y1="199" y2="199" marker-end="url(#svg-mode-arrow)"/>
+    </g>
+
+    <rect class="node" x="15%" y="18" width="56%" height="45" rx="8"/>
+    <rect class="queue" x="15%" y="97" width="56%" height="45" rx="8"/>
+    <rect class="node" x="15%" y="176" width="56%" height="45" rx="8"/>
+    <g text-anchor="middle" dominant-baseline="central">
+      <text x="43%" y="40">Sender</text>
+      <text class="queue-label" x="43%" y="120">Queue</text>
+      <text x="43%" y="199">Worker</text>
+    </g>
+  </svg>
+  <p class="text-small" data-summary="route" aria-live="polite">The sender places work on the queue. The worker consumes it from the queue.</p>
+
+  <script>
+    (() => {
+      const root = document.getElementById('svg-mode-example');
+      const choices = root.querySelectorAll('input[name="svg-mode-route"]');
+      const summary = root.querySelector('[data-summary="route"]');
+      const description = root.querySelector('#svg-mode-desc');
+      const descriptions = {
+        queued: 'The sender places work on the queue. The worker consumes it from the queue.',
+        direct: 'The sender hands the request straight to the worker.',
+      };
+
+      function showMode(value) {
+        const mode = value === 'direct' ? 'direct' : 'queued';
+        root.dataset.mode = mode;
+        for (const choice of choices) choice.checked = choice.value === mode;
+        summary.textContent = descriptions[mode];
+        description.textContent = descriptions[mode];
+      }
+
+      showMode(window.openai?.widgetState?.privateContent?.mode);
+      for (const choice of choices) {
+        choice.addEventListener('change', () => {
+          if (!choice.checked) return;
+          showMode(choice.value);
+          window.openai?.setWidgetState?.({ privateContent: { mode: choice.value } })?.catch(() => {});
+        });
+      }
+      window.addEventListener('openai:set_globals', event => {
+        const state = event.detail?.globals?.widgetState;
+        if (state !== undefined) showMode(state?.privateContent?.mode);
+      });
+    })();
+  </script>
+</div>
