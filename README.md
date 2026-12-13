@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="SVG Diagrams" width="720">
+  <img src="assets/readme-banner.svg" alt="SVG Diagrams" width="720">
 </p>
 
 <h1 align="center">Technical diagrams for Codex</h1>
