@@ -1,26 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 176" width="620" height="176" role="img" aria-labelledby="svg-diagrams-logo-title">
-  <title id="svg-diagrams-logo-title">SVG Diagrams</title>
-  <style>
-    .svg-diagrams-type { fill: #18223a; }
-    .svg-diagrams-accent { fill: #5944bf; }
-    @media (prefers-color-scheme: dark) {
-      .svg-diagrams-type { fill: #f2f4ff; }
-      .svg-diagrams-accent { fill: #b7a5ff; }
-    }
-  </style>
-
-  <g transform="translate(8 8)">
-    <rect x="1" y="1" width="158" height="158" rx="36" fill="#141b31" stroke="#344363" stroke-width="2"/>
-    <path d="M22 39V24H37M123 136H138V121" fill="none" stroke="#465776" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <g fill="none" stroke="#92a5d8" stroke-linecap="round" stroke-width="4">
-      <path d="M59 80H73C82 80 82 62 82 55V52Q82 44 90 44H100"/>
-      <path d="M73 80C82 80 82 98 82 105V108Q82 116 90 116H100"/>
-    </g>
-    <rect x="24" y="61" width="35" height="38" rx="9" fill="#3d326a" stroke="#b6a1ff" stroke-width="3"/>
-    <rect x="100" y="30" width="33" height="28" rx="7" fill="#1d4953" stroke="#68e4d0" stroke-width="3"/>
-    <rect x="100" y="102" width="33" height="28" rx="7" fill="#293b65" stroke="#8eb4ff" stroke-width="3"/>
-    <path d="M35 80H48M111 44H122M111 116H122" fill="none" stroke="#f4f2ff" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">SVG Diagrams</title>
+  <rect width="1000" height="300" fill="#000"/>
+  <g transform="translate(155 83) scale(1.35)" fill="#fff" shape-rendering="crispEdges">
+    <path d="M0 36h27v27H0z M72 0h27v27H72z M72 72h27v27H72z M36 45h9v9h-9z M45 18h9v63h-9z M54 18h9v9h-9z M54 72h9v9h-9z"/>
+    <path fill="#000" d="M9 45h9v9H9z M81 9h9v9h-9z M81 81h9v9h-9z"/>
   </g>
-
-  <text x="194" y="106" class="svg-diagrams-type" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2.4"><tspan class="svg-diagrams-accent">SVG</tspan><tspan dx="13">Diagrams</tspan></text>
+  <text x="329" y="177" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="79" font-weight="700" letter-spacing="-3">SVG Diagrams</text>
 </svg>

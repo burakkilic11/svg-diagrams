@@ -1,9 +1,9 @@
-<h1 align="center">
-  <img src="assets/logo.svg" alt="SVG Diagrams" width="470">
-</h1>
+<p align="center">
+  <img src="assets/logo.svg" alt="SVG Diagrams" width="720">
+</p>
 
-<p align="center"><strong>Draw the system behind the explanation.</strong></p>
-<p align="center">A Codex skill for drawing readable SVG diagrams of architecture, execution paths, and changing system behavior.</p>
+<h1 align="center">Technical diagrams for Codex</h1>
+<p align="center">Explain architecture, trace execution, and compare how a system behaves in different modes.</p>
 <p align="center"><a href="#install">Install</a> · <a href="#use">Use</a> · <a href="examples/">Examples</a> · <a href="SKILL.md">Skill</a> · <a href="LICENSE">MIT</a></p>
 
 ## Install
